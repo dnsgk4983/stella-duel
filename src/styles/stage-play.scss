@@ -1,0 +1,55 @@
+
+/* A stage-first layout: bench, duel mat, command rail, and hand. */
+@media(min-width:761px){
+    .duel{grid-template-columns:minmax(143px,.74fr) minmax(0,4.9fr);gap:8px 19px}
+    .scout{grid-row:1/3;grid-column:1;align-self:stretch}
+    .match{grid-row:1;grid-column:2}
+    .console{grid-row:2;grid-column:2;display:grid;grid-template-columns:auto minmax(160px,1.3fr) minmax(188px,1.12fr) minmax(100px,1fr);align-items:center;padding:7px 10px;gap:3px 11px}
+    .console>.kicker,.console .log-wrap>.kicker{display:none}
+    .turn-head{border:0;padding:2px 0}
+    .turn-head strong{font-size:clamp(20px,2.7vw,34px)}
+    .phases{display:flex;justify-content:space-between;gap:4px}
+    .phases li{flex:1 1 auto;white-space:nowrap;text-align:center;padding:6px 5px;font-size:clamp(10px,1.13vw,14px)}
+    .phases li.on:before{display:none}
+    .console-controls{display:grid;grid-template-columns:minmax(105px,1.4fr) minmax(75px,.8fr);gap:7px;margin:0}
+    .console-controls button{padding-inline:7px;white-space:nowrap;font-size:clamp(11px,1.15vw,15px)}
+    .console .log-wrap{border:0;border-left:1px solid #d0ba8a40;padding:0 0 0 10px}
+    .console .log{max-height:52px;margin:0;line-height:1.25;font-size:12px}
+    .hand-area{grid-template-columns:minmax(90px,1fr) minmax(0,6fr) minmax(63px,.65fr)}
+    .arena{height:clamp(330px,47vh,500px)}
+}
+@media(min-width:761px) and (max-width:980px){.console{grid-template-columns:auto 1fr minmax(169px,auto)}.console .log-wrap{display:none}.console .phases{gap:2px}}
+.hand-area{background:radial-gradient(ellipse at 50% 0,#41455c90,transparent 64%),linear-gradient(180deg,#242b3f,#16192a 65%,#101522);position:relative;border-top:2px solid #b4a58491}
+.deck-seal{display:grid;justify-items:center;gap:4px;color:#d9c396;font-size:10px;letter-spacing:.13em;font-weight:750}
+.deck-seal i{display:block;width:31px;height:43px;border:1px solid #d7b980ab;border-radius:3px;background:radial-gradient(circle,#ba9b63 3%,#4a3b5b 4% 24%,transparent 25%),repeating-linear-gradient(135deg,#302e45 0 4px,#171d31 4px 8px);box-shadow:3px 3px #202a3b,4px 4px #c6aa7585,7px 7px #1d2336}
+.badge.hp-pulse{animation:stage-hp .64s ease-out both}
+.stage-fx{position:absolute;inset:0;pointer-events:none;z-index:6;isolation:isolate;overflow:hidden}
+.stage-action{--fx-x:50%;--fx-y:50%;--tone:#f6d599;position:absolute;left:var(--fx-x);top:var(--fx-y);width:0;height:0;color:var(--tone)}
+.stage-action_summon::before,.stage-action_ward::before,.stage-action_guard::before,.stage-action_boost::before,.stage-action_heal::before,.stage-action_direct::before{content:"";position:absolute;width:112px;height:112px;inset:-56px;border:2px solid currentColor;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tone) 42%,transparent),transparent 60%);box-shadow:inset 0 0 15px currentColor,0 0 18px currentColor;animation:stage-ring .6s ease-out both}
+.stage-action_summon::after{content:"";position:absolute;width:93px;height:185px;bottom:-46px;left:-46px;background:linear-gradient(90deg,transparent,#fff4bfc7,transparent),linear-gradient(0deg,transparent,#ffdda331,transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:stage-beam .68s ease-out both}
+.stage-action i{display:block;position:absolute;width:5px;height:9px;background:currentColor;border-radius:2px;box-shadow:0 0 7px currentColor;transform-origin:center;animation:stage-sparks .62s cubic-bezier(.12,.65,.23,1) both}
+.stage-action_ward,.stage-action_guard{--tone:#95ddff}
+.stage-action_ward::before,.stage-action_guard::before{border-radius:0;clip-path:polygon(50% 0,100% 28%,100% 72%,50% 100%,0 72%,0 28%);background:radial-gradient(circle,#12394f55,#87d0fc97);box-shadow:inset 0 0 23px #9fdbffbf}
+.stage-action_boost{--tone:#f3b16c}
+.stage-action_boost i{height:16px;width:3px;animation-name:stage-buff;animation-duration:.66s}
+.stage-action_heal{--tone:#a7f5bd}
+.stage-action_break{--tone:#f3a5bb}
+.stage-action_break i{width:9px;height:5px;border-radius:0;animation-name:stage-shatter}
+.stage-action_direct{--tone:#ffd290;z-index:1}
+.stage-action b{display:block;white-space:nowrap;position:absolute;top:-54px;left:0;transform:translateX(-50%);font-size:13px;line-height:1.4;color:#fff1da;background:#181a2bec;border:1px solid var(--tone);box-shadow:0 5px 17px #02040db7;padding:4px 9px;border-radius:3px;animation:stage-label .74s ease both}
+.stage-action_phase b{font-family:Georgia,serif;font-size:clamp(21px,4vw,41px);font-weight:700;letter-spacing:.13em;top:-26px;padding:8px 28px;background:linear-gradient(90deg,#111827ed,#4b4057,#111827ed);border-inline-width:0;box-shadow:0 0 26px #eeb17d77}
+.has-draw button:last-child{animation:stage-card-in .46s cubic-bezier(.17,.7,.24,1) both}
+.result-emblem{height:85px;display:grid;place-items:center;color:#f6dba5;position:relative}
+.result-emblem span{font-size:45px;line-height:1;text-shadow:0 0 28px #ffe3ba;animation:stage-emblem .56s ease-out both}
+.result-emblem::before{content:"";position:absolute;width:69px;aspect-ratio:1;border:1px solid #ffd5899c;box-shadow:0 0 18px #edc48289;transform:rotate(45deg)}
+@keyframes stage-ring{0%{transform:scale(.28);opacity:0}38%{opacity:1}100%{transform:scale(1.24);opacity:0}}
+@keyframes stage-beam{0%{transform:scaleX(.2);opacity:0}36%{opacity:.9}100%{transform:scaleX(1.46);opacity:0}}
+@keyframes stage-sparks{0%{opacity:0}22%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--tilt))}}
+@keyframes stage-buff{0%{opacity:0}26%{opacity:1}100%{opacity:0;transform:translate(var(--sx),calc(var(--sy) - 38px))}}
+@keyframes stage-shatter{0%{opacity:1;transform:scale(.5)}55%{opacity:.9}100%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(calc(130deg + var(--tilt)))}}
+@keyframes stage-label{0%{opacity:0}12%,81%{opacity:1}100%{opacity:0}}
+@keyframes stage-card-in{0%{opacity:.4;transform:translateX(20px) rotateY(47deg);filter:brightness(1.7)}100%{opacity:1;transform:none}}
+@keyframes stage-hp{0%{outline:0 solid #ffc4af;background-color:transparent}28%{outline:2px solid #ffc4af}100%{outline:1px solid transparent}}
+@keyframes stage-emblem{0%{opacity:0;transform:scale(.75)}100%{opacity:1;transform:none}}
+@media(max-width:760px){.deck-seal{display:none}.stage-action b{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.stage-action i,.stage-action::before,.stage-action::after{display:none}}

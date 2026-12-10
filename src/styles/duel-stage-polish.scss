@@ -1,0 +1,444 @@
+@use "shared/motion";
+
+
+/* Stage presentation: information follows the current turn, not the decoration. */
+.field-app[data-state="playing"] {
+    --arena-ink: #f9f3e9;
+    --arena-base: #141828;
+    --arena-steel: #373954;
+    --arena-gilt: #f5d698;
+    --arena-self: #a4eadb;
+    --arena-rival: #ffbaac;
+    background:
+        radial-gradient(ellipse at 50% 44%, #323654 0%, transparent 60%),
+        linear-gradient(145deg, #131626, #0b101e 65%);
+    gap: 7px;
+}
+
+.field-app[data-turn-side="rival"] {
+    --arena-turn: var(--arena-rival);
+}
+
+.field-app[data-turn-side="self"] {
+    --arena-turn: var(--arena-self);
+}
+
+.field-app[data-state="playing"] .field-top {
+    grid-template-rows: auto auto;
+    gap: 5px 8px;
+    padding-block: 2px;
+}
+
+.field-app[data-state="playing"] #phase-title {
+    color: var(--arena-turn);
+    font-size: clamp(14px, 2.5dvh, 21px);
+    font-variant-numeric: tabular-nums;
+    font-weight: 900;
+}
+
+.field-app[data-state="playing"] #steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(37px, 1fr));
+    align-items: stretch;
+    gap: 4px;
+}
+
+.field-app[data-state="playing"] #steps li {
+    display: grid;
+    place-items: center;
+    min-inline-size: 0;
+    padding: 4px 10px;
+    border: 1px solid #66667b55;
+    border-radius: 4px;
+    background: #1b2035;
+    color: #c4c7da;
+    transition: all motion.$transition_time;
+}
+
+.field-app[data-state="playing"] #steps li[aria-current="step"] {
+    border-color: var(--arena-turn);
+    background: var(--arena-turn);
+    color: #161a28;
+    box-shadow: 0 2px 12px #96d5cb33;
+}
+
+.field-app[data-state="playing"] .field-menu summary {
+    padding: 6px 8px;
+    border: 1px solid #77748f55;
+    border-radius: 4px;
+    background: #20243a;
+    color: #e8e6f5;
+    white-space: nowrap;
+}
+
+.field-app[data-state="playing"] .field-table::before {
+    inset: 0;
+    clip-path: polygon(32px 0, calc(100% - 32px) 0, 100% 26px, 100% calc(100% - 26px), calc(100% - 32px) 100%, 32px 100%, 0 calc(100% - 26px), 0 26px);
+    background:
+        linear-gradient(90deg, #151a2c9c, transparent 18%, transparent 82%, #111628aa),
+        radial-gradient(ellipse at 50% 12%, #77515e8c, transparent 67%),
+        radial-gradient(ellipse at 50% 93%, #30677687, transparent 68%),
+        #20283e;
+    border-block: 1px solid #8b819a84;
+    box-shadow: inset 0 0 28px #0b1121b0;
+}
+
+.field-app[data-state="playing"] .field-table::after {
+    inset: 10px 13px;
+    border: 0;
+    border-radius: 0;
+    background:
+        linear-gradient(var(--arena-turn), var(--arena-turn)) left 1px center / 2px 37% no-repeat,
+        linear-gradient(var(--arena-turn), var(--arena-turn)) right 1px center / 2px 37% no-repeat;
+    opacity: .5;
+    box-shadow: none;
+    animation: none;
+    transition: all motion.$transition_time;
+}
+
+.field-app[data-state="playing"] .arena-core {
+    background: linear-gradient(90deg, transparent, #bcb8d384, transparent) center / 100% 1px no-repeat;
+}
+
+.field-app[data-state="playing"] #stage-call {
+    max-width: calc(100% - 14px);
+    min-width: min(105px, 50%);
+    padding: 4px 10px;
+    border: 1px solid #a8a3c474;
+    border-radius: 4px;
+    background: #22263e;
+    color: #fbf1d9;
+    clip-path: none;
+}
+
+.field-app[data-state="playing"] :is(#my-emblem, #rival-emblem) {
+    --team-ink: var(--arena-self);
+    width: min(100%, 166px);
+}
+
+.field-app[data-state="playing"] #rival-emblem {
+    --team-ink: var(--arena-rival);
+}
+
+.field-app[data-state="playing"] .heart {
+    border: 1px solid color-mix(in srgb, var(--team-ink) 37%, #43455d);
+    border-inline-start: 3px solid var(--team-ink);
+    border-radius: 7px;
+    padding: 7px 8px;
+    background: linear-gradient(135deg, #242a42, #141a2c);
+    box-shadow: 0 5px 13px #101522a3, inset 0 0 0 2px #575b742b;
+}
+
+.field-app[data-state="playing"] .heart[data-active-turn] {
+    border-color: var(--team-ink);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--team-ink) 26%, transparent), inset 0 0 0 2px #575b7440;
+}
+
+.field-app[data-state="playing"] .heart > img {
+    border: 1px solid color-mix(in srgb, var(--team-ink) 70%, transparent);
+    box-shadow: inset 0 0 8px #111727;
+}
+
+.field-app[data-state="playing"] .heart .oshi-vital {
+    color: var(--team-ink);
+}
+
+.field-app[data-state="playing"] .health-bar {
+    position: relative;
+    grid-column: 1 / -1;
+    min-height: 5px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #070c17;
+    box-shadow: inset 0 1px 2px #0008;
+}
+
+.health-bar i {
+    display: block;
+    width: var(--health-current);
+    height: 5px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--team-ink) 65%, #585873), var(--team-ink));
+    transform-origin: left;
+}
+
+.field-app[data-state="playing"] .resources {
+    margin-top: 5px;
+    padding-inline: 4px;
+    color: #d4d4e7;
+    font-size: clamp(10px, 1.45dvh, 12px);
+    word-break: keep-all;
+}
+
+.field-app[data-state="playing"] .resources b {
+    color: var(--arena-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.field-app[data-state="playing"] .slot.empty,
+.field-app[data-state="playing"] #rival-lanes .slot.empty {
+    border: 1px solid #a9b2cb66;
+    border-radius: 5px;
+    background: linear-gradient(137deg, #171d2c88, #090f1f76);
+    box-shadow: inset 0 0 0 3px #8e99bd15;
+}
+
+.field-app[data-state="playing"] .slot.empty::after {
+    border-color: #bec7df88;
+}
+
+.field-app[data-state="playing"] :is(.slot, .hand-card):not(.empty) {
+    border-radius: 5px;
+}
+
+.field-app[data-state="playing"] .field-inspect {
+    border: 1px solid #87839f80;
+    border-top: 3px solid var(--arena-gilt);
+    background: linear-gradient(145deg, #252d43, #151d2d);
+    box-shadow: 0 8px 27px #0b12283b;
+}
+
+.field-app[data-state="playing"] .field-controls {
+    border-top: 1px solid #8787a44f;
+    border-radius: 8px 8px 0 0;
+    padding-block-start: 4px;
+    background: linear-gradient(180deg, #222a42 0%, #151d30 100%);
+}
+
+.field-app[data-state="playing"] .cue-moves button {
+    font-weight: 900;
+    transition: all motion.$transition_time;
+}
+
+.field-app[data-state="playing"] .cue-moves [data-primary] {
+    background: linear-gradient(180deg, #fff0c5, #ebc487);
+    color: #2b2530;
+    border-color: #fff0c5;
+    box-shadow: inset 0 -3px #af815843;
+}
+
+.field-app[data-state="playing"] .cue-moves .card-action {
+    background: #2c5557;
+    color: #effff8;
+    border-color: #8ed1c0;
+}
+
+.field-app[data-state="playing"] .cue-moves .card-action:hover {
+    background: #386869;
+}
+
+.field-score-panel {
+    display: none;
+}
+
+.field-score-panel[hidden] {
+    display: none !important;
+}
+
+@media (min-width: 1040px) and (min-height: 560px) {
+    .field-score-panel:not([hidden]) {
+        display: grid;
+        align-self: center;
+        grid-column: 1;
+        grid-row: 1;
+        gap: 9px;
+        padding: 12px 14px;
+        border-inline-start: 2px solid var(--arena-turn);
+        background: linear-gradient(120deg, #212a423e, transparent);
+        color: #d5d6e7;
+    }
+
+    .field-score-panel h2 {
+        color: var(--arena-ink);
+        font-size: 13px;
+        font-weight: 850;
+    }
+
+    .field-score-panel p {
+        font-size: 13px;
+        line-height: 1.5;
+        word-break: keep-all;
+    }
+
+    .field-score-panel .field-latest {
+        color: var(--arena-turn);
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+    .field-app[data-state="playing"] {
+        gap: 3px;
+    }
+
+    .field-app[data-state="playing"] #steps {
+        gap: 2px;
+        grid-template-columns: repeat(5, minmax(29px, 1fr));
+    }
+
+    .field-app[data-state="playing"] #steps li {
+        padding: 2px 4px;
+        font-size: 10px;
+    }
+
+    .field-app[data-state="playing"] .field-menu summary {
+        padding: 3px 4px;
+    }
+
+    .field-app[data-state="playing"] .heart {
+        padding: 4px 5px;
+    }
+
+    .field-app[data-state="playing"] .heart[data-active-turn] {
+        box-shadow: 0 0 9px color-mix(in srgb, var(--team-ink) 26%, transparent);
+    }
+
+    .field-app[data-state="playing"] .field-table::after {
+        inset: 8px 3px;
+    }
+}
+
+@media (max-height: 475px) and (orientation: landscape) {
+    .field-app[data-state="playing"] {
+        gap: 3px;
+    }
+
+    .field-app[data-state="playing"] #steps li {
+        padding: 2px 6px;
+    }
+
+    .field-app[data-state="playing"] .heart {
+        padding: 4px;
+    }
+}
+
+/* Duel HUD polish: keep the grid and hitboxes still; use light to guide attention. */
+.field-app[data-state="playing"] {
+    --arena-base: #131b27;
+    --arena-gilt: #f4d598;
+    --arena-self: #91e7d1;
+    --arena-rival: #ffc1b0;
+    background:
+        radial-gradient(ellipse at 50% 43%, #2b3649 0%, transparent 62%),
+        linear-gradient(160deg, #15202c, #0b121c 72%);
+}
+
+.field-app[data-state="playing"] #phase-title {
+    letter-spacing: .025em;
+}
+
+.field-app[data-state="playing"] #steps {
+    padding: 2px;
+    border-radius: 7px;
+    background: #0a111cc7;
+    box-shadow: inset 0 1px 4px #0007;
+}
+
+.field-app[data-state="playing"] #steps li {
+    border-color: transparent;
+    background: transparent;
+    color: #b1bdcd;
+    font-weight: 730;
+    white-space: nowrap;
+}
+
+.field-app[data-state="playing"] #steps li[aria-current="step"] {
+    border-color: transparent;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--arena-turn) 58%, #fff), var(--arena-turn));
+    color: #13262b;
+    box-shadow: inset 0 -2px #224e4355;
+    font-weight: 900;
+}
+
+.field-app[data-state="playing"] .field-table::before {
+    background:
+        linear-gradient(90deg, #0c1724a1, transparent 24% 76%, #0c1724a1),
+        radial-gradient(ellipse at 50% -8%, #a5746863, transparent 57%),
+        radial-gradient(ellipse at 50% 108%, #21766e8c, transparent 62%),
+        linear-gradient(180deg, #27313e, #1b2938 53%, #233e4a);
+    box-shadow: inset 0 0 38px #090e19c7, inset 0 -2px #849d9c4a;
+}
+
+.field-app[data-state="playing"] .field-table::after {
+    opacity: .34;
+}
+
+.field-app[data-state="playing"] #stage-call {
+    border-color: transparent;
+    border-radius: 999px;
+    background: #131e2ce0;
+    color: #e7edf6;
+}
+
+.field-app[data-state="playing"] .heart {
+    border-color: #8f9aaa4d;
+    border-inline-start-color: color-mix(in srgb, var(--team-ink) 80%, transparent);
+    background: linear-gradient(145deg, #273545, #131c2a 76%);
+}
+
+.field-app[data-state="playing"] .heart[data-active-turn] {
+    box-shadow: 0 0 11px color-mix(in srgb, var(--team-ink) 22%, transparent);
+}
+
+.field-app[data-state="playing"] :is(.slot.empty, #rival-lanes .slot.empty) {
+    border-color: #91a5b74d;
+    background: linear-gradient(140deg, #111e2b86, #20304138);
+    box-shadow: inset 0 2px 7px #0b142175;
+}
+
+.field-app[data-state="playing"] .field-inspect {
+    border-top-color: #f4d598b3;
+    background: linear-gradient(145deg, #253141, #151f2b);
+}
+
+.field-app[data-state="playing"] .field-controls {
+    border-top-color: #9bb8c84d;
+    background:
+        radial-gradient(ellipse at 50% 0%, #467b8055, transparent 62%),
+        linear-gradient(180deg, #1c2837, #111a27);
+}
+
+.field-app[data-state="playing"] .cue-moves [data-primary] {
+    background: linear-gradient(180deg, #fff3cd, #ebc886);
+    border-color: #ffe5ad;
+}
+
+.field-app[data-state="playing"] .cue-moves [data-primary]:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fff7df, #f2d693);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .field-app[data-state="playing"] .hand-card:hover:not([aria-pressed="true"]) {
+        outline: 1px solid #91e7d1a8;
+        outline-offset: 1px;
+    }
+}
+
+
+/* Reserve an invariant footprint for the left turn brief as its copy changes. */
+@media (min-width: 1040px) and (min-height: 560px) {
+    .field-app[data-state="playing"] .field-score-panel:not([hidden]) {
+        box-sizing: border-box;
+        grid-template-rows: 18px 4lh 3lh;
+        align-content: start;
+        align-items: start;
+        block-size: 184px;
+        min-inline-size: 0;
+        gap: 6px;
+        padding-block: 9px;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .field-score-panel :is(h2, p) {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .field-score-panel .field-latest {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+    }
+}

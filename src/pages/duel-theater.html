@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>스텔라 듀얼 ｜ 별빛 극장</title>
+    <link rel="stylesheet" href="./styles/duel-theater.css">
+    <script type="module" src="./src/views/duel-theater.mjs"></script>
+</head>
+<body>
+    <section class="casting" id="casting" aria-labelledby="casting-title">
+        <div class="house-title">
+            <p>STELLA DUEL</p>
+            <h1 id="casting-title">별빛 결투</h1>
+            <p>당신의 오시와 함께 상대 무대에 도전하세요.</p>
+        </div>
+        <form id="cast-form" class="cast-station">
+            <div class="cast-first">
+                <p id="roll-result" role="status">결투의 선공을 결정하세요.</p>
+                <button type="button" id="roll">선공 결정</button>
+            </div>
+            <fieldset id="oshi-cast" hidden>
+                <legend>함께 설 오시</legend>
+                <div id="oshi-choice" class="cast-choice"></div>
+            </fieldset>
+            <details class="cast-deck">
+                <summary>카드 구성 <strong id="deck-count"></strong></summary>
+                <div id="deck-grid"></div>
+                <p id="assumptions"></p>
+            </details>
+            <p id="setup-error" role="status"></p>
+            <button type="submit" id="open-curtain" disabled>결투 시작</button>
+        </form>
+    </section>
+
+    <main class="theater" id="theater" hidden aria-label="스텔라 듀얼 결투장">
+        <header class="show-header">
+            <h1 id="phase-title" tabindex="-1"></h1>
+            <ol id="steps" aria-label="턴 단계"></ol>
+            <details class="show-menu">
+                <summary>결투 메뉴</summary>
+                <div>
+                    <button id="restart" type="button">새 결투</button>
+                    <p>진행 기록</p>
+                    <ol id="show-log"></ol>
+                </div>
+            </details>
+        </header>
+
+        <section id="table" class="venue" aria-label="결투 무대">
+            <div id="rival-emblem"></div>
+            <div id="rival-lanes"></div>
+            <div id="stage-call" role="status" class="stage-call"></div>
+            <div id="my-lanes"></div>
+            <div id="my-emblem"></div>
+        </section>
+
+        <section class="ground-deck" aria-label="내 손패와 행동">
+            <div id="cue" class="cue"></div>
+            <div class="hand-runway">
+                <span id="hand-count"></span>
+                <div class="hand" id="hand"></div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="end-show" class="end-show" aria-labelledby="ending-title">
+        <p>STELLA DUEL</p><h2 id="ending-title"></h2>
+        <button id="again" type="button">다시 결투하기</button>
+    </dialog>
+</body>
+</html>

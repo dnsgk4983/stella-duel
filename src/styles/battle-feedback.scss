@@ -1,0 +1,17 @@
+
+/* Battle phase feedback layers. The card grid is never translated. */
+.arena[data-phase="battle"] .seam span{color:#ffdfa2;text-shadow:0 0 16px #f4b75d,0 0 24px #eb9b6d}
+.arena[data-phase="battle"] .zone.enemy-zone{background:linear-gradient(180deg,#ff93ab10,transparent)}
+.arena[data-phase="battle"] .zone.friendly-zone{background:linear-gradient(0deg,#9cf6df15,transparent)}
+.arena[data-phase="battle"] .slot.actionable{background:linear-gradient(145deg,#82f1d328,#111e28)}
+.arena .impact.hit{background:none;display:block;clip-path:none;animation:none;opacity:1}
+.impact .bolt{height:9px;width:var(--shot-length);position:absolute;left:var(--ax);top:var(--ay);display:block;transform-origin:left center;transform:rotate(var(--shot-angle));background:linear-gradient(90deg,transparent,#f6be84 18%,#fff5be 72%,#d1fffc);border-radius:50%;filter:drop-shadow(0 0 10px #ffdf9b);animation:bolt-run .51s ease-out both}
+.impact .burst{width:90px;height:90px;position:absolute;left:var(--burst-x);top:var(--burst-y);margin:-45px 0 0 -45px;border-radius:50%;border:2px solid #ffe5ae;background:radial-gradient(circle,#fff3c4c9,transparent 58%);box-shadow:0 0 25px #eea482b5,inset 0 0 16px #f7c0987b;animation:burst-open .58s .2s ease-out both}
+@keyframes bolt-run{0%{clip-path:inset(0 100% 0 0);opacity:0}48%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 0 85%);opacity:0}}
+@keyframes burst-open{0%{opacity:0;transform:scale(.25)}42%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.battle-result[hidden]{display:none}
+.battle-result{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:92%;min-width:min(250px,74%);padding:8px 18px;color:#fff1d9;background:linear-gradient(105deg,#191b2af7,#433347f7 55%,#1b2135f7);border:1px solid #e0bc84;box-shadow:0 8px 28px #090710af,0 0 19px #ecc69150;text-align:center;line-height:1.38;pointer-events:none;border-radius:5px;font-weight:750;word-break:keep-all}
+.battle-result small,.battle-result strong{display:block}
+.battle-result small{color:#e9d3b4;font-size:clamp(11px,1.3vw,13.5px);font-variant-numeric:tabular-nums}
+.battle-result strong{font-size:clamp(15px,2.3vw,26px);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.impact .bolt,.impact .burst{display:none}}

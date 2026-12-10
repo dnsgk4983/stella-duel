@@ -1,0 +1,13 @@
+{
+    "name": "stella-duel",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "node dev.mjs",
+        "build": "node scripts/build.mjs",
+        "test": "node --test"
+    },
+    "devDependencies": {
+        "sass": "1.108.2"
+    }
+}

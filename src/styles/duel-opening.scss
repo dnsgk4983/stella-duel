@@ -1,0 +1,166 @@
+.field-pregame > .field-match-key {
+    --opening-gap: clamp(4px, 1.7vw, 10px);
+    --opening-portrait: clamp(100px, 23dvh, 185px);
+    --opening-rail: min(100%, 410px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "portraits" "status" "action" "deck" "error";
+    justify-items: center;
+    align-content: start;
+    inline-size: min(100%, 490px);
+    max-block-size: min(100%, calc(100dvh - 31px));
+    min-inline-size: 0;
+    padding: clamp(6px, 2dvh, 19px) clamp(7px, 3vw, 30px);
+    gap: clamp(4px, 1dvh, 9px);
+    text-align: center;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.field-match-key > header { grid-area: title; }
+.field-match-key > #roll-result { grid-area: status; margin: 0; min-block-size: 1.3em; }
+.field-match-key > .field-deck { grid-area: deck; width: var(--opening-rail); }
+.field-match-key > #setup-error { grid-area: error; margin: 0; }
+
+.field-match-key .field-opening-cards,
+.field-match-key > #oshi-cast {
+    grid-area: portraits;
+    inline-size: var(--opening-rail);
+    min-inline-size: 0;
+    margin: 0;
+}
+
+.field-match-key:has(#oshi-cast:not([hidden])) .field-opening-cards { display: none; }
+
+.field-match-key #oshi-cast > legend {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0;
+}
+
+.field-match-key :is(.field-opening-cards, .field-cast-choice) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--opening-gap);
+    padding: 2px 2px 5px;
+}
+
+.field-match-key :is(.field-opening-cards > figure, .field-cast-choice > label) {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    aspect-ratio: .77;
+    max-block-size: var(--opening-portrait);
+    border: 1px solid color-mix(in srgb, var(--opening-tint) 64%, #ffffff);
+    border-radius: 8px;
+    outline: none;
+    overflow: hidden;
+    box-shadow: 0 4px 0 #151f39, 0 9px 14px #0d172b65;
+    background: radial-gradient(ellipse at 50% 20%, var(--opening-tint), #26314d);
+}
+
+.field-match-key :is(.field-opening-cards > figure, .field-cast-choice > label):nth-child(1) { --opening-tint: #bca9e5; }
+.field-match-key :is(.field-opening-cards > figure, .field-cast-choice > label):nth-child(2) { --opening-tint: #d68cb2; }
+.field-match-key :is(.field-opening-cards > figure, .field-cast-choice > label):nth-child(3) { --opening-tint: #c6a278; }
+
+.field-match-key :is(.field-opening-cards, .field-cast-choice) img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    max-block-size: none;
+    object-fit: cover;
+    object-position: 50% 23%;
+}
+
+.field-match-key :is(.field-opening-cards figcaption, .field-cast-choice > label > span) {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 18px 3px 4px;
+    color: #fff;
+    background: linear-gradient(transparent, #1c1832 72%);
+    font-size: clamp(9px, 1.3vw, 13px);
+    line-height: 1.15;
+    font-weight: 750;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.field-match-key .field-cast-choice > label > span > small {
+    position: absolute;
+    right: 4px;
+    bottom: calc(100% + 3px);
+    padding: 2px 4px;
+    color: #f4f4ff;
+    background: #26314de8;
+    border-radius: 3px;
+    font: 750 clamp(7px, 1.5dvh, 10px)/1 system-ui, sans-serif;
+}
+
+.field-match-key .field-cast-choice > label > input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+.field-match-key .field-cast-choice > label { cursor: pointer; }
+
+.field-match-key .field-cast-choice > label:has(input:checked)::after,
+.field-match-key .field-cast-choice > label:has(input:focus-visible)::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 2px #d2e8ff;
+    content: "";
+}
+
+.field-match-key .field-cast-choice > label:has(input:focus-visible)::after {
+    box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #26314d;
+}
+
+.field-match-key .field-cast-choice > label:has(input:disabled) { opacity: .52; cursor: not-allowed; }
+
+.field-match-key > button:is(#roll, #open-curtain) {
+    grid-area: action;
+    justify-self: center;
+    min-inline-size: min(100%, 135px);
+    min-block-size: clamp(29px, 6dvh, 42px);
+    padding-inline: 12px;
+    border: 1px solid #c6dfff;
+    background: #bfd9f7;
+    color: #202d47;
+    box-shadow: inset 0 -2px #809dc7;
+}
+
+@media (hover: hover) {
+    .field-match-key .field-cast-choice > label:has(input:not(:disabled)):hover { border-color: #fff; }
+    .field-match-key > button:is(#roll, #open-curtain):not(:disabled):hover { background: #d6e8fc; }
+}
+
+@media (max-height: 490px) and (orientation: landscape) {
+    .field-pregame > .field-match-key {
+        --opening-rail: min(100%, 240px);
+        --opening-portrait: clamp(55px, 19dvh, 105px);
+        padding-block: 4px;
+        gap: 3px;
+    }
+
+    .field-match-key .field-deck { font-size: 10px; }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+    .field-pregame > .field-match-key { --opening-portrait: clamp(82px, 21dvh, 133px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .field-match-key :is(button, label) { transition: none; }
+}
