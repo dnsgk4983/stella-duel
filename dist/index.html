@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>스텔라 듀얼</title>
+    <link rel="stylesheet" href="./bundle/36af778553bd.css">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <script type="module" src="./bundle/64f800e5d0e8.js"></script>
+    
+    
+    
+</head>
+<body>
+    <main id="theater" class="field-app" data-state="setup" aria-label="스텔라 듀얼">
+        <header class="field-top"><span class="brand" aria-hidden="true">STELLA <i>✦</i> DUEL</span>
+            <h1 id="phase-title" tabindex="-1">스텔라 듀얼</h1>
+            <ol id="steps" aria-label="턴 단계"><li>드로우</li><li>콜</li><li>액션</li><li>앵콜</li><li>엔드</li></ol>
+            <details class="field-menu" id="battle-menu" hidden><summary>결투 메뉴</summary>
+                <section><div class="battle-menu-actions"><button id="open-rules-battle" type="button">결투 가이드</button><button id="restart" type="button">새 결투</button></div><h2>진행 기록</h2><ol id="show-log"></ol></section>
+            </details>
+        </header>
+        <div class="field-main">
+            <aside id="phase-brief" class="field-score-panel" aria-label="현재 단계 안내" hidden>
+                <h2 id="phase-brief-title"></h2>
+                <p id="phase-brief-copy"></p>
+                <p id="phase-brief-latest" class="field-latest"></p>
+            </aside>
+            <section id="table" class="field-table" aria-label="카드 결투판">
+                <div id="rival-emblem"></div>
+                <div id="rival-lanes"><div class="lineup" aria-hidden="true"><div class="support-zone"><h3>상대 응원석</h3><div class="slots"><span class="slot empty"></span><span class="slot empty"></span><span class="slot empty"></span></div></div><div class="field-zone"><h3>상대 스테이지</h3><div class="slots"><span class="slot empty"></span><span class="slot empty"></span><span class="slot empty"></span></div></div></div></div>
+                <div class="arena-core"><p id="stage-call" role="status">카드 결투 대기</p></div>
+                <div id="my-lanes"><div class="lineup" aria-hidden="true"><div class="field-zone"><h3>내 스테이지</h3><div class="slots"><span class="slot empty"></span><span class="slot empty"></span><span class="slot empty"></span></div></div><div class="support-zone"><h3>내 응원석</h3><div class="slots"><span class="slot empty"></span><span class="slot empty"></span><span class="slot empty"></span></div></div></div></div>
+                <div id="my-emblem"></div>
+            </section>
+            <aside id="inspect" class="field-inspect" aria-live="polite" aria-label="선택한 카드 효과" hidden></aside>
+        </div>
+        <section class="field-controls" aria-label="손패와 행동">
+            <div id="cue" class="field-cue" hidden></div>
+            <div class="field-hand-well">
+                <div class="hand-status">
+                    <span id="hand-count"></span>
+                    <nav id="hand-pages" aria-label="손패 페이지" hidden>
+                        <button id="hand-prev" class="hand-page-step" type="button" aria-label="이전 손패"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <span id="hand-page" aria-live="polite"></span>
+                        <button id="hand-next" class="hand-page-step" type="button" aria-label="다음 손패"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    </nav>
+                </div>
+                <div id="hand" class="field-hand"></div>
+            </div>
+        </section>
+        <section id="duel-lobby" class="duel-lobby duel_chest_lobby duel_tavern" aria-labelledby="lobby-title">
+            <div class="duel_tavern_room" aria-hidden="true">
+                <div class="duel_tavern_wall duel_tavern_wall_left"><i></i></div>
+                <div class="duel_tavern_wall duel_tavern_wall_right"><i></i></div>
+                <div class="duel_tavern_floor"></div>
+                <div class="duel_tavern_dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <header class="duel_alley_sign">
+                <h1 id="lobby-title"><span>STELLA</span> <span>DUEL</span></h1>
+            </header>
+            <div class="duel_tavern_entry">
+                <nav class="duel_tavern_menu" aria-label="듀얼 로비">
+                    <a class="duel_tavern_match" id="duel-room-entry" href="./starter-v07.html?mode=ai&amp;oshi=STL-008&amp;entry=cardroom">
+                        <svg class="duel_tavern_button_neon" viewBox="0 0 410 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                            <defs>
+                                <linearGradient id="duel_tube_spectrum">
+                                    <stop stop-color="#dab9ff"/><stop offset=".47" stop-color="#e2a5da"/><stop offset="1" stop-color="#ffd0be"/>
+                                </linearGradient>
+                                <linearGradient id="duel_tube_track">
+                                    <stop stop-color="#be8bd1" stop-opacity=".28"/><stop offset=".5" stop-color="#e8b8dd" stop-opacity=".12"/><stop offset="1" stop-color="#e6a3aa" stop-opacity=".32"/>
+                                </linearGradient>
+                                <path id="duel_tube_lines" d="M111 13H50Q27 13 20 33l-2 5m-1 25 3 5q7 19 30 19h61m188-74h61q23 0 30 20l2 5m1 25-3 5q-7 19-30 19h-61"/>
+                            </defs>
+                            <path d="M49 15h312q25 0 34 35-9 35-34 35H49q-25 0-34-35 9-35 34-35Z" fill="#221824" fill-opacity=".49" stroke="url(#duel_tube_track)"/>
+                            <use href="#duel_tube_lines" fill="none" stroke="url(#duel_tube_spectrum)" stroke-width="5" stroke-linecap="round" opacity=".32" class="duel_tube_glow"/>
+                            <use href="#duel_tube_lines" fill="none" stroke="url(#duel_tube_spectrum)" stroke-width="1.65" stroke-linecap="round"/>
+                            <path d="M133 20H56q-19 0-25 17m0 26q6 17 25 17h77m144-60h77q19 0 25 17m0 26q-6 17-25 17h-77" fill="none" stroke="url(#duel_tube_spectrum)" stroke-width=".85" opacity=".56"/>
+                            <path d="M149 13h112m-112 74h112" stroke="url(#duel_tube_track)" stroke-width="1"/>
+                            <path d="m20 47 3 3-3 3-3-3zm370 0 3 3-3 3-3-3z" fill="url(#duel_tube_spectrum)"/>
+                        </svg>
+                        <strong>AI 대전</strong>
+                    </a>
+                    <button class="duel_tavern_side duel_tavern_deck" type="button" id="open-deck">
+                        <svg viewBox="0 0 48 40" aria-hidden="true">
+                            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                                <rect x="12" y="4" width="23" height="29" rx="3"/>
+                                <path d="M16 33v3h20a4 4 0 0 0 4-4V9h-5M23.5 11l5 7.5-5 7.5-5-7.5z"/>
+                            </g>
+                        </svg>
+                        <span><strong>덱 편성</strong><small id="deck-count"></small></span>
+                    </button>
+                    <a class="duel_tavern_side duel_tavern_catalog" href="./starter-v07.html#catalog-title">
+                        <svg viewBox="0 0 48 40" aria-hidden="true">
+                            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                                <path d="M24 9c-5-4-12-5-19-2v23c7-3 14-2 19 2 5-4 12-5 19-2V7c-7-3-14-2-19 2zm0 0v23m-14-18c3-.8 6-.7 9 .7m-9 5c3-.8 6-.7 9 .7m10-5.7c3-1.4 6-1.5 9-.7"/>
+                            </g>
+                        </svg>
+                        <span><strong>카드 도감</strong></span>
+                    </a>
+                </nav>
+                <div class="duel_tavern_tools" aria-label="보조 메뉴">
+                    <button type="button" id="open-rules">규칙 가이드</button>
+                </div>
+            </div>
+            <div class="duel_room_threshold" aria-hidden="true"></div>
+        </section>
+        <section id="casting" class="field-pregame" aria-labelledby="casting-title" hidden>
+            <form id="cast-form" class="field-match-key">
+                <header class="show-title">
+                    <p>1 대 1 · AI 대전</p>
+                    <h2 id="casting-title">오시 선택</h2>
+                </header>
+                <div class="show-portraits">
+                    <fieldset id="oshi-cast"><legend class="screen-reader">나의 오시</legend><div id="oshi-choice" class="field-cast-choice"></div></fieldset>
+                </div>
+                <div class="show-actions">
+                    <p id="roll-result" role="status"></p>
+                    <p id="setup-error" role="status"></p>
+                    <div class="cast-actions">
+                        <button type="button" id="back-lobby" class="duel_return_icon" aria-label="로비로 돌아가기" title="로비로 돌아가기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <button type="submit" id="open-curtain" disabled>대전 시작</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+    <dialog id="end-show" class="field-end" aria-labelledby="ending-title" aria-describedby="ending-line">
+        <div class="ending-display">
+            <div class="ending-art" id="ending-art" aria-hidden="true"></div>
+            <div class="ending-content">
+                <p class="end-kicker">STELLA DUEL · RESULT</p>
+                <h2 id="ending-title"></h2>
+                <p id="ending-line"></p>
+                <dl class="ending-score">
+                    <div><dt>내 오시 HP</dt><dd id="ending-mine"></dd></div>
+                    <div><dt>상대 오시 HP</dt><dd id="ending-rival"></dd></div>
+                </dl>
+                <button id="again" type="button">새 대전</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="deck-editor" class="lobby-deck" aria-labelledby="deck-title">
+        <header class="deck_room_header">
+            <div><p>STELLA DUEL</p><h2 id="deck-title">덱 편성</h2></div>
+            <form method="dialog"><button type="submit" class="duel_deck_close" aria-label="덱 편성 닫기" title="닫기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+        </header>
+        <div class="deck_room_tools">
+            <label for="deck-kind">카드 종류</label>
+            <select id="deck-kind">
+                <option value="">전체</option>
+                <option value="oshi">오시</option>
+                <option value="stella">스텔라</option>
+                <option value="fandom">팬덤</option>
+                <option value="event">이벤트</option>
+            </select>
+            <strong id="editor-deck-count" aria-live="polite"></strong>
+        </div>
+        <div id="deck-grid" tabindex="0" role="region" aria-label="카드 수 조정"></div>
+        <footer class="deck_room_footer">
+            <p id="assumptions">시연 덱 · 40~60장 · 같은 카드 최대 3장 · 오시 총 3장까지</p>
+            <p id="deck-validity" role="status"></p>
+        </footer>
+    </dialog>
+    <dialog id="rules-guide" class="lobby-deck rules-guide" aria-labelledby="rules-title">
+        <header class="duel_guide_header">
+            <div><p>STELLA DUEL · 입문</p><h2 id="rules-title">대전 가이드</h2></div>
+            <form method="dialog" class="duel_guide_close_form">
+                <button type="submit" class="duel_guide_close" aria-label="대전 가이드 닫기" title="닫기">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </form>
+        </header>
+        <div class="duel_guide_layout">
+            <nav class="duel_guide_chapters" aria-label="가이드 목차">
+                <button type="button" data-guide-target="guide_prepare" aria-current="location"><small aria-hidden="true">01</small>준비와 승리</button>
+                <button type="button" data-guide-target="guide_turn"><small aria-hidden="true">02</small>내 턴</button>
+                <button type="button" data-guide-target="guide_cards"><small aria-hidden="true">03</small>카드 네 종류</button>
+                <button type="button" data-guide-target="guide_demo"><small aria-hidden="true">04</small>시연 규칙</button>
+            </nav>
+            <div class="guide-body" tabindex="0" role="region" aria-labelledby="rules-title">
+            <section id="guide_prepare"><h3>01. 준비와 승리</h3><p>덱은 40~60장, 같은 카드는 최대 3장. 오시 카드는 덱 전체에서 최대 3장입니다. 선공을 정한 뒤 각자 덱에서 오시 한 장을 골라 놓고, 손패 5장으로 시작합니다. 상대 오시의 HP를 0으로 만들면 승리합니다.</p></section>
+            <section id="guide_turn"><h3>02. 내 턴</h3><ol><li><b>드로우</b> · 덱에서 한 장을 뽑습니다.</li><li><b>콜</b> · 카드 출연, 응원, 이벤트나 오시 스킬을 사용합니다.</li><li><b>액션</b> · 내 스텔라를 고르고 공격 대상을 선택합니다.</li><li><b>앵콜</b> · 콜과 같은 종류의 행동을 할 수 있습니다.</li><li><b>엔드</b> · 턴을 상대에게 넘깁니다.</li></ol></section>
+                <section id="guide_cards">
+                    <h3>03. 카드 네 종류</h3>
+                    <dl class="duel_guide_card_types">
+                        <div class="duel_guide_type" data-guide-type="oshi">
+                            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.4 12.5a4.1 4.1 0 0 1 5.8-5.8L12 8.5l1.8-1.8a4.1 4.1 0 1 1 5.8 5.8Z"/></svg><span>오시</span></dt>
+                            <dd>내 결투의 체력. 일반 스킬은 턴당 한 번, 얼티밋은 결투당 한 번입니다. 콜이나 앵콜에 겹쳐 낼 수 있습니다.</dd>
+                        </div>
+                        <div class="duel_guide_type" data-guide-type="stella">
+                            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.7 9.3 21.6 10l-5.2 4.6L18 21.4l-6-3.6-6 3.6 1.6-6.8L2.4 10l6.9-.7Z"/></svg><span>스텔라</span></dt>
+                            <dd>스테이지에 출연해 싸웁니다. 조건부 출연·특별 출연·융합은 카드에 쓰인 조건을 따릅니다. 소생 카드에는 별도 정규 소환 이력이 필요하지 않습니다.</dd>
+                        </div>
+                        <div class="duel_guide_type" data-guide-type="fandom">
+                            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v7m4-9v11m4-15v16m4-12v11m4-9v7"/></svg><span>팬덤</span></dt>
+                            <dd>응원석에 놓는 카드입니다. 자리에서 계속 적용되는 효과와, 직접 눌러 쓰는 효과가 있습니다.</dd>
+                        </div>
+                        <div class="duel_guide_type" data-guide-type="event">
+                            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.8 2.9-9 10h6l-.6 8.2 9-11h-6Z"/></svg><span>이벤트</span></dt>
+                            <dd>손패에서 발동하며 빈 자리가 필요하지 않습니다. 공격 대응처럼 타이밍이 명시된 카드는 상대 턴에도 사용할 수 있습니다.</dd>
+                        </div>
+                    </dl>
+                </section>
+            <section id="guide_demo"><h3>현재 시연 규칙</h3><p id="guide-provisional"></p></section>
+            </div>
+        </div>
+    </dialog>
+    <dialog id="move-picker" class="lobby-deck move-picker" aria-labelledby="move-title">
+        <header><div><p>STELLA DUEL</p><h2 id="move-title">행동 선택</h2></div></header>
+        <div id="move-options" class="move-options"></div>
+        <form method="dialog"><button type="submit" class="lobby-deck-button">취소</button></form>
+    </dialog>
+
+</body>
+</html>
